@@ -70,10 +70,13 @@ test.describe("dashboard on a phone", () => {
       page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
     await expect(page.getByText(/learners active per day/i)).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText("Active today")).toBeVisible();
     expect(await overflow(), "overview scrolls sideways at 400px").toBeLessThanOrEqual(0);
 
     await page.getByRole("button", { name: /^Students/ }).first().click();
     await expect(page.getByRole("button", { name: /^Online now \(/ })).toBeVisible();
+    await expect(page.locator("table")).toHaveCount(0);
+    await expect(page.getByText("A Learner With A Rather Long Display Name Indeed")).toBeVisible();
     expect(await overflow(), "students scrolls sideways at 400px").toBeLessThanOrEqual(0);
   });
 });
