@@ -6,7 +6,7 @@ import useAdminSession from "../pages/admin/useAdminSession";
 
 /* ── Admin-specific skeleton (no student Navbar/Footer) ── */
 const AdminSkeleton = () => (
-  <div className="flex min-h-screen flex-col bg-surface-primary">
+  <div className="flex min-h-screen flex-col bg-ground">
     {/* Fake top bar */}
     <div className="border-b border-white/[0.06] px-6 py-4">
       <Skeleton className="h-8 w-44 rounded-lg" />
@@ -37,7 +37,7 @@ const AdminSkeleton = () => (
 const AdminLayout = () => {
   useAdminSession();
   return (
-    <div className="flex min-h-screen flex-col bg-surface-primary">
+    <div className="flex min-h-screen flex-col bg-ground">
       <ChunkErrorBoundary>
         <Suspense fallback={<AdminSkeleton />}>
           <Outlet />
