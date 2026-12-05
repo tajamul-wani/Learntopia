@@ -13,6 +13,7 @@ import { toast } from "../context/ToastContext";
 import { Bars } from "./admin/ActivityChart";
 import { lastDays } from "./admin/days";
 import { ONLINE_WINDOW_MS } from "../hooks/usePresence";
+import useMediaQuery from "../hooks/useMediaQuery";
 import google from "../assets/Icons/google.png";
 
 /* ── Live Clock Hook ── */
@@ -237,11 +238,16 @@ const Admin = () => {
   };
 
   const clock = useLiveClock();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const isOnline = (st) => {
     const t = st.lastActive?.toMillis ? st.lastActive.toMillis() : 0;
     return t > 0 && clock.getTime() - t < ONLINE_WINDOW_MS;
   };
   const onlineCount = students.filter(isOnline).length;
+  const todayKey = lastDays(1)[0];
+  const activeTodayCount = students.filter(
+    (st) => Array.isArray(st.activeDays) && st.activeDays.includes(todayKey)
+  ).length;
   const shownStudents = onlineOnly ? filteredStudents.filter(isOnline) : filteredStudents;
   const activeByDay = lastDays(14).map((key) => ({
     key,
@@ -324,12 +330,13 @@ const Admin = () => {
 
   const KPIS = [
     { label: "Students", value: students.length, icon: "users", tint: "text-violet-300", ring: "border-violet-500/25" },
-    { label: "Messages", value: contactMessages.length, icon: "mail", tint: "text-sky", ring: "border-sky/25" },
-    { label: "System Logs", value: bugReports.length, icon: "alert-circle", tint: "text-gold-300", ring: "border-gold-500/25" },
-    { label: "Total Points", value: totalPoints, icon: "trophy", tint: "text-state-success", ring: "border-state-success/25" },
     { label: "Online now", value: onlineCount, icon: "users", tint: "text-state-success", ring: "border-state-success/25" },
+    { label: "Active today", value: activeTodayCount, icon: "flame", tint: "text-gold-300", ring: "border-gold-500/25" },
     { label: "Enrollments", value: totals.enrollments ?? "—", icon: "book-open", tint: "text-violet-300", ring: "border-violet-500/25" },
     { label: "Quizzes taken", value: totals.quizzes ?? "—", icon: "check-circle", tint: "text-sky", ring: "border-sky/25" },
+    { label: "Total Points", value: totalPoints, icon: "trophy", tint: "text-state-success", ring: "border-state-success/25" },
+    { label: "Messages", value: contactMessages.length, icon: "mail", tint: "text-sky", ring: "border-sky/25" },
+    { label: "System Logs", value: bugReports.length, icon: "alert-circle", tint: "text-gold-300", ring: "border-gold-500/25" },
   ];
 
   const meta = SECTION_META[activeTab];
@@ -440,13 +447,6 @@ const Admin = () => {
                 {NAV_ITEMS.map(navItem)}
               </nav>
 
-              <button
-                onClick={handleAdminLogout}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-state-danger/20 bg-state-danger/10 py-2.5 text-xs font-semibold text-state-danger hover:bg-state-danger/20 transition-colors"
-              >
-                <Icon name="log-out" size={14} /> Exit Admin Portal
-              </button>
-
               <div className="mt-3 flex items-center gap-1.5 px-2 text-[11px] text-ink-faint">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-state-success" /> Live system
               </div>
@@ -459,7 +459,7 @@ const Admin = () => {
             {/* Header */}
             <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{meta.title}</h1>
+                <h1 className="font-display text-2xl font-bold tracking-tight text-ink-hi sm:text-3xl">{meta.title}</h1>
                 <p className="mt-1 text-sm text-ink-low">{meta.subtitle}</p>
               </div>
               <div className="flex flex-none gap-2.5">
@@ -486,7 +486,7 @@ const Admin = () => {
                       <div className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-wider ${k.tint}`}>
                         <Icon name={k.icon} size={16} /> {k.label}
                       </div>
-                      <p className="mt-3 text-3xl font-extrabold tabular-nums text-white">{loading ? "—" : k.value}</p>
+                      <p className="mt-3 font-display text-3xl font-extrabold tabular-nums text-ink-hi">{loading ? "—" : k.value}</p>
                     </div>
                   ))}
                 </div>
@@ -594,42 +594,80 @@ const Admin = () => {
                     <p className="text-sm">Try a different search term.</p>
                   </div>
                 ) : (
-                  <div className="overflow-x-auto rounded-xl border border-white/10 bg-surface shadow-clay">
-                    <table className="w-full text-left text-sm">
-                      <thead className="border-b border-white/[0.08] bg-surface-2 text-xs font-bold uppercase tracking-wider text-ink-low">
-                        <tr>
-                          <th className="px-5 py-3.5">Student</th>
-                          <th className="px-5 py-3.5">Email</th>
-                          <th className="px-5 py-3.5 text-right">Points</th>
-                          <th className="px-5 py-3.5 text-right">Streak</th>
-                          <th className="px-5 py-3.5 text-right">Badges</th>
-                          <th className="px-5 py-3.5 text-right">Action</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-white/[0.04]">
-                        {shownStudents.map((s) => (
-                          <tr key={s.id} className="transition-colors hover:bg-white/[0.02]">
-                            <td className="px-5 py-3.5">
-                              <div className="flex items-center gap-3">
-                                <div className="grid h-9 w-9 flex-none place-items-center rounded-full bg-gradient-to-tr from-violet-600 to-sky text-sm font-bold text-white">
-                                  {s.fullName ? s.fullName.charAt(0).toUpperCase() : "S"}
-                                </div>
-                                <span className={`h-2 w-2 flex-none rounded-full ${isOnline(s) ? "bg-state-success" : "bg-white/20"}`} title={isOnline(s) ? "Online now" : "Offline"} />
-                                <span className="font-semibold text-white">{s.fullName || "Learner"}</span>
-                              </div>
-                            </td>
-                            <td className="px-5 py-3.5 font-mono text-xs text-ink-low">{s.email || "N/A"}</td>
-                            <td className="px-5 py-3.5 text-right font-bold tabular-nums text-gold-300">{s.totalPoints || 0}</td>
-                            <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-gold-400">{s.streak || 1}d</td>
-                            <td className="px-5 py-3.5 text-right tabular-nums text-sky">{(s.badges || []).length}</td>
-                            <td className="px-5 py-3.5 text-right">
-                              <Button size="sm" variant="ghost" onClick={() => navigate(`/admin/users/${s.uid}`)}>View</Button>
-                            </td>
+                  isDesktop ? (
+                    <div className="overflow-x-auto rounded-xl border border-white/10 bg-surface shadow-clay">
+                      <table className="w-full text-left text-sm">
+                        <thead className="border-b border-white/[0.08] bg-surface-2 text-xs font-bold uppercase tracking-wider text-ink-low">
+                          <tr>
+                            <th className="px-5 py-3.5">Student</th>
+                            <th className="px-5 py-3.5">Email</th>
+                            <th className="px-5 py-3.5 text-right">Points</th>
+                            <th className="px-5 py-3.5 text-right">Streak</th>
+                            <th className="px-5 py-3.5 text-right">Badges</th>
+                            <th className="px-5 py-3.5 text-right">Action</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                        </thead>
+                        <tbody className="divide-y divide-white/[0.04]">
+                          {shownStudents.map((s) => (
+                            <tr key={s.id} className="transition-colors hover:bg-white/[0.02]">
+                              <td className="px-5 py-3.5">
+                                <div className="flex items-center gap-3">
+                                  <div className="grid h-9 w-9 flex-none place-items-center rounded-full bg-gradient-to-tr from-violet-600 to-sky text-sm font-bold text-white">
+                                    {s.fullName ? s.fullName.charAt(0).toUpperCase() : "S"}
+                                  </div>
+                                  <span className={`h-2 w-2 flex-none rounded-full ${isOnline(s) ? "bg-state-success" : "bg-white/20"}`} title={isOnline(s) ? "Online now" : "Offline"} />
+                                  <span className="font-semibold text-ink-hi">{s.fullName || "Learner"}</span>
+                                </div>
+                              </td>
+                              <td className="px-5 py-3.5 font-mono text-xs text-ink-low">{s.email || "N/A"}</td>
+                              <td className="px-5 py-3.5 text-right font-bold tabular-nums text-gold-300">{s.totalPoints || 0}</td>
+                              <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-gold-400">{s.streak || 1}d</td>
+                              <td className="px-5 py-3.5 text-right tabular-nums text-sky">{(s.badges || []).length}</td>
+                              <td className="px-5 py-3.5 text-right">
+                                <Button size="sm" variant="ghost" onClick={() => navigate(`/admin/users/${s.uid}`)}>View</Button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {shownStudents.map((s) => (
+                        <div key={s.id} className="rounded-xl border border-white/10 bg-surface p-4 shadow-clay">
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex min-w-0 items-center gap-3">
+                              <div className="grid h-9 w-9 flex-none place-items-center rounded-full bg-gradient-to-tr from-violet-600 to-sky text-sm font-bold text-white">
+                                {s.fullName ? s.fullName.charAt(0).toUpperCase() : "S"}
+                              </div>
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <span className={`h-2 w-2 flex-none rounded-full ${isOnline(s) ? "bg-state-success" : "bg-white/20"}`} title={isOnline(s) ? "Online now" : "Offline"} />
+                                  <span className="truncate font-semibold text-ink-hi">{s.fullName || "Learner"}</span>
+                                </div>
+                                <p className="truncate font-mono text-xs text-ink-low">{s.email || "N/A"}</p>
+                              </div>
+                            </div>
+                            <Button size="sm" variant="ghost" onClick={() => navigate(`/admin/users/${s.uid}`)}>View</Button>
+                          </div>
+                          <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-3 text-center text-xs">
+                            <div>
+                              <span className="block text-[10px] uppercase tracking-wider text-ink-faint">Points</span>
+                              <span className="font-bold tabular-nums text-gold-300">{s.totalPoints || 0}</span>
+                            </div>
+                            <div>
+                              <span className="block text-[10px] uppercase tracking-wider text-ink-faint">Streak</span>
+                              <span className="font-semibold tabular-nums text-gold-400">{s.streak || 1}d</span>
+                            </div>
+                            <div>
+                              <span className="block text-[10px] uppercase tracking-wider text-ink-faint">Badges</span>
+                              <span className="tabular-nums text-sky">{(s.badges || []).length}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )
                 )}
               </div>
             )}
