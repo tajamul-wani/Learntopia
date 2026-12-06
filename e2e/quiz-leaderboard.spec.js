@@ -1,4 +1,5 @@
 import { test, expect, createLearner, signIn, writeDoc } from "./support/emulator.js";
+import { quizzes } from "../src/data/quizData.js";
 
 // LT-80: per-quiz leaderboard rows carry display data only. They used to be
 // written with the account's real name (userFullName) and with no validation at
@@ -120,5 +121,26 @@ test.describe("per-quiz leaderboard", () => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, `the board pushed the page sideways at ${width}px`).toBeLessThanOrEqual(0);
     }
+  });
+
+  // LT-113: wide screens move quiz filters and search into a sidebar beside the
+  // rankings; below lg (768px) the pill row stays above the table.
+  test("wide screens show quiz filters and search in a sidebar with one entry per quiz", async ({ page }, testInfo) => {
+    const learner = await createLearner(testInfo, { points: 25 });
+    await signIn(page, learner);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/leaderboard", { waitUntil: "domcontentloaded" });
+    await expect(page.getByLabel("Loading page")).toBeHidden({ timeout: 20000 });
+
+    const sidebar = page.getByTestId("leaderboard-sidebar");
+    await expect(sidebar).toBeVisible();
+    await expect(sidebar.getByPlaceholder(/search/i)).toBeVisible();
+    await expect(sidebar.locator("nav button")).toHaveCount(quizzes.length + 1);
+
+    // Below lg (tablet 768px): sidebar hides and the pill bar sits above the table.
+    await page.setViewportSize({ width: 768, height: 900 });
+    await expect(sidebar).toBeHidden();
+    await expect(page.getByRole("button", { name: QUIZ_TAB }).first()).toBeVisible();
   });
 });

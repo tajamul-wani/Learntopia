@@ -306,7 +306,7 @@ const Leaderboard = () => {
     <div className="container-page flex min-h-[85vh] flex-col items-center py-8 md:py-16 text-white">
 
       {/* ── Header ── */}
-      <div className="w-full max-w-5xl mb-8 animate-fade-in">
+      <div className="w-full max-w-6xl mb-8 animate-fade-in">
         <SectionHeading
           centered
           eyebrow={t("leaderboard.badge")}
@@ -315,96 +315,153 @@ const Leaderboard = () => {
         />
       </div>
 
-      {/* ── Quiz Filter: Dropdown on mobile, tabs on desktop ── */}
-      <div className="w-full max-w-5xl mb-5">
-        {/* Mobile: Dropdown */}
-        <div className="block md:hidden">
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-faint mb-1.5 block">{t("leaderboard.filterByQuiz")}</label>
-          <div className="relative">
-            <select
-              value={activeTab}
-              onChange={(e) => { setActiveTab(e.target.value); setSearchQuery(""); }}
-              className="w-full appearance-none rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 pr-10 text-sm font-semibold text-white focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
-            >
-              {TABS.map((tab) => (
-                <option key={tab.id} value={tab.id} className="bg-ground-900 text-ink-hi">
-                  {tab.label}
-                </option>
-              ))}
-            </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-ink-low">
-              <Icon name="chevron-down" size={16} />
+      {/* ── Main Content: Sidebar filters on lg+, stacked filters below lg ── */}
+      <div className="w-full max-w-6xl flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-7">
+
+        {/* ── Mobile & Tablet Filters (< lg) ── */}
+        <div className="w-full space-y-4 lg:hidden">
+          {/* Mobile: Dropdown (< md) */}
+          <div className="block md:hidden">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-faint mb-1.5 block">{t("leaderboard.filterByQuiz")}</label>
+            <div className="relative">
+              <select
+                value={activeTab}
+                onChange={(e) => { setActiveTab(e.target.value); setSearchQuery(""); }}
+                className="w-full appearance-none rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 pr-10 text-sm font-semibold text-white focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
+              >
+                {TABS.map((tab) => (
+                  <option key={tab.id} value={tab.id} className="bg-ground-900 text-ink-hi">
+                    {tab.label}
+                  </option>
+                ))}
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-ink-low">
+                <Icon name="chevron-down" size={16} />
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Desktop: Tabs */}
-        <div className="hidden md:flex items-center gap-2 flex-wrap">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => { setActiveTab(tab.id); setSearchQuery(""); }}
-              className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200 border ${
-                activeTab === tab.id
-                  ? "bg-violet-600 border-violet-500 text-white shadow-glow"
-                  : "bg-surface-2 shadow-clay-sm border-white/10 text-ink-low hover:text-white hover:border-white/15"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Search ── */}
-      <div className="w-full max-w-5xl mb-6">
-        <div className="relative w-full md:w-72">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-faint">
-            <Icon name="search" size={15} />
+          {/* Tablet: Wrapping Pills (md to < lg) */}
+          <div className="hidden md:flex items-center gap-2 flex-wrap">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => { setActiveTab(tab.id); setSearchQuery(""); }}
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200 border ${
+                  activeTab === tab.id
+                    ? "bg-violet-600 border-violet-500 text-white shadow-glow"
+                    : "bg-surface-2 shadow-clay-sm border-white/10 text-ink-low hover:text-white hover:border-white/15"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t("leaderboard.searchPlaceholder")}
-            className="w-full rounded-lg border border-white/10 bg-white/[0.03] pl-10 pr-8 py-2.5 text-sm text-white placeholder-ink-faint focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery("")}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-faint hover:text-white transition-colors"
-            >
-              <Icon name="x" size={14} />
-            </button>
-          )}
-        </div>
-      </div>
 
-      {/* ── Content ── */}
-      {loading ? (
-        <div className="w-full max-w-5xl space-y-3">
-          {[...Array(5)].map((_, i) => (
-            <Skeleton key={i} className="h-16 w-full rounded-xl" />
-          ))}
-        </div>
-      ) : filteredEntries.length === 0 ? (
-        <Card className="w-full max-w-md p-10 text-center my-6">
-          <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-xl border border-violet-500/30 bg-violet-500/15 text-violet-400 shadow-clay-sm">
-            <Icon name="award" size={26} />
+          {/* Search (< lg) */}
+          <div className="relative w-full md:w-72">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-faint">
+              <Icon name="search" size={15} />
+            </div>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t("leaderboard.searchPlaceholder")}
+              className="w-full rounded-lg border border-white/10 bg-white/[0.03] pl-10 pr-8 py-2.5 text-sm text-white placeholder-ink-faint focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-faint hover:text-white transition-colors"
+              >
+                <Icon name="x" size={14} />
+              </button>
+            )}
           </div>
-          <h3 className="text-base font-bold text-white">{t("leaderboard.noRankings")}</h3>
-          <p className="mt-2 text-sm text-ink-low">
-            {searchQuery
-              ? `No results for "${searchQuery}".`
-              : activeTab === "all"
-                ? t("leaderboard.noRankingsDesc")
-                : `No one has attempted "${TABS.find((t) => t.id === activeTab)?.label}" yet.`}
-          </p>
-        </Card>
-      ) : (
-        <>
-          {/* ── Mobile: Card Layout ── */}
-          <div className="w-full max-w-5xl space-y-2.5 md:hidden">
+        </div>
+
+        {/* ── Wide Screen Sidebar (lg+) ── */}
+        <aside
+          data-testid="leaderboard-sidebar"
+          className="hidden lg:block w-64 shrink-0 sticky top-24"
+        >
+          <div className="rounded-2xl border border-white/10 bg-surface shadow-clay p-3.5 space-y-3">
+            {/* Search inside sidebar */}
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink-faint">
+                <Icon name="search" size={14} />
+              </div>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t("leaderboard.searchPlaceholder")}
+                className="w-full rounded-lg border border-white/10 bg-white/[0.03] pl-9 pr-8 py-2 text-xs text-white placeholder-ink-faint focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-ink-faint hover:text-white transition-colors"
+                >
+                  <Icon name="x" size={13} />
+                </button>
+              )}
+            </div>
+
+            <div className="border-t border-white/[0.06] pt-2">
+              <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-faint">
+                {t("leaderboard.filterByQuiz")}
+              </p>
+              <nav className="max-h-[60vh] overflow-y-auto space-y-1 pr-0.5">
+                {TABS.map((tab) => {
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => { setActiveTab(tab.id); setSearchQuery(""); }}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold transition-all duration-150 border ${
+                        active
+                          ? "bg-violet-600 border-violet-500 text-white shadow-glow"
+                          : "bg-transparent border-transparent text-ink-low hover:bg-surface-2 hover:text-ink-hi"
+                      }`}
+                    >
+                      <span className="truncate">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
+        </aside>
+
+        {/* ── Rankings Column ── */}
+        <div className="min-w-0 flex-1 w-full">
+          {loading ? (
+            <div className="space-y-3">
+              {[...Array(5)].map((_, i) => (
+                <Skeleton key={i} className="h-16 w-full rounded-xl" />
+              ))}
+            </div>
+          ) : filteredEntries.length === 0 ? (
+            <Card className="mx-auto w-full max-w-md p-10 text-center my-6">
+              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-xl border border-violet-500/30 bg-violet-500/15 text-violet-400 shadow-clay-sm">
+                <Icon name="award" size={26} />
+              </div>
+              <h3 className="text-base font-bold text-white">{t("leaderboard.noRankings")}</h3>
+              <p className="mt-2 text-sm text-ink-low">
+                {searchQuery
+                  ? `No results for "${searchQuery}".`
+                  : activeTab === "all"
+                    ? t("leaderboard.noRankingsDesc")
+                    : `No one has attempted "${TABS.find((t) => t.id === activeTab)?.label}" yet.`}
+              </p>
+            </Card>
+          ) : (
+            <>
+              {/* ── Mobile: Card Layout ── */}
+              <div className="space-y-2.5 md:hidden">
             {filteredEntries.map((item, index) => {
               const rank = index + 1;
               const medal = getMedal(rank);
@@ -483,7 +540,7 @@ const Leaderboard = () => {
           </div>
 
           {/* ── Desktop: Table Layout ── */}
-          <div className="w-full max-w-5xl rounded-2xl border border-white/10 bg-surface shadow-clay overflow-hidden hidden md:block">
+          <div className="w-full rounded-2xl border border-white/10 bg-surface shadow-clay overflow-hidden hidden md:block">
             <table className="w-full text-left">
 
               {/* Header */}
@@ -590,6 +647,8 @@ const Leaderboard = () => {
           </div>
         </>
       )}
+        </div>
+      </div>
     </div>
   );
 };
