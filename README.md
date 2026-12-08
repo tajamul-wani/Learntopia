@@ -28,13 +28,13 @@ Interactive courses, timed quizzes, gamified progression, and an AI tutor.
 Learntopia is a free e-learning platform designed for children and teenagers aged 7 to 16. It teaches programming, mathematics, finance, and creative skills through bite-sized interactive modules, gamified milestones, timed quizzes, and personalized assistance.
 
 ### How It Works and What It Has
-- **Interactive Course Modules**: Structured curriculum tracks featuring conceptual reading, visual examples, interactive exercises (multiple choice, true/false, fill in the blank, matching pairs), and hands-on coding activities.
-- **Timed Quiz Engine**: Scored multiple-choice assessments with 15-second per-question countdowns, instantaneous score summaries, and per-topic leaderboard rankings.
-- **Gamification System**: XP gains, level progression from Rookie Coder to Grandmaster, badge collection, daily login streaks, and global rankings.
-- **AI Tutor (Leo)**: Course-aware virtual mentor powered by Google Gemini via a secure Cloudflare Worker proxy to provide age-appropriate hints in real time.
+- **Interactive Course Modules**: Course preview before enrolling, sequential lessons (reading cards, visual examples, code highlights), interactive exercises (multiple choice, true/false, fill in the blank, matching pairs), unenroll/rejoin with saved progress, and server-validated auto-completion.
+- **Timed Quiz Engine**: 10 randomized questions per topic with 15-second per-question countdowns, instant answer feedback, guest score preservation, and per-topic leaderboard rankings.
+- **Unified XP & Gamification**: Ledger-backed one-time XP grants (+50 per module, +100 per completed course, +10 per new best-score quiz answer, and 7/15/30-day streak milestone bonuses), 5 levels (Rookie Coder to Grandmaster), badges, and global rankings.
+- **AI Tutor (Leo)**: Course-aware virtual mentor powered by Google Gemini via a Cloudflare Worker proxy to provide age-appropriate hints in real time.
 - **Course Certificates**: Verified completion certificates generated directly in the browser with learner display names, verification IDs, and completion dates.
-- **Kid-Safe Accounts**: Email/password and Google authentication, 26 built-in avatars, customizable display names (no real names required), and full self-serve account deletion.
-- **Bilingual Interface**: Full interface and curriculum localization in both English and Spanish.
+- **Kid-Safe Accounts**: Email/password and Google authentication, 26 built-in avatars (10 Pets and 16 Characters, defaulting to a random Pet if skipped), customizable display names (no real names required), and full self-serve account deletion.
+- **Bilingual Interface**: Full interface, documentation, legal pages, quizzes, and curriculum localization in English and Spanish.
 
 ### Tech Stack
 | Component | Technology | Description |
@@ -53,13 +53,13 @@ Learntopia is a free e-learning platform designed for children and teenagers age
 #### Prerequisites
 - Node.js (v20+ recommended)
 - npm (v10+)
-- Java Runtime Environment (JRE 11+) for Firebase Local Emulators
+- Java Runtime Environment (JRE 21+) for Firebase Local Emulators
 - Git
 
 #### 1. Clone the repository
 ```bash
 git clone https://github.com/tajamul-wani/Learntopia.git
-cd Learntopia/Learntopia
+cd Learntopia
 ```
 
 #### 2. Install dependencies
@@ -141,21 +141,27 @@ npm run test:e2e
 ### Project Structure
 ```
 Learntopia/
-├── e2e/                # Playwright end-to-end specs and emulator test fixtures
-├── public/             # Static assets, SVG logos, and avatars
-├── scripts/            # Build guards, pre-commit scripts, and utilities
+├── e2e/                    # Playwright end-to-end specs and emulator test fixtures
+├── public/                 # Static assets, SVG logos, and generated avatars
+├── scripts/                # Build guards, pre-commit scripts, and avatar generator
 ├── src/
-│   ├── Authentication/ # Login, SignUp, and password recovery views
-│   ├── Components/     # Reusable UI components, modals, and profile panels
-│   ├── context/        # React Context providers (Auth, Language, Sound, Theme)
-│   ├── data/           # Course content, quizzes, and learning track data
-│   ├── firebase/       # Firebase client initialization and emulator wiring
-│   ├── i18n/           # Translation dictionaries and content packs (en, es)
-│   ├── pages/          # Primary application routes
-│   └── utils/          # Pure helper utilities, sound triggers, and math
-├── test/               # Vitest unit tests, rules tests, and palette guards
-├── worker/             # Cloudflare Worker proxy for AI tutor
-└── firestore.rules     # Firestore security rules
+│   ├── Authentication/     # Login, SignUp, and password recovery views
+│   ├── Components/         # Reusable UI components, modals, and profile panels
+│   ├── config/             # App configuration constants
+│   ├── context/            # React Context providers (Auth, Gamification, Language, Sound, Navigation)
+│   ├── data/               # Course content, quizzes, and avatar definitions
+│   ├── firebase/           # Firebase client initialization and emulator wiring
+│   ├── hooks/              # Custom React hooks (media query, presence, scroll)
+│   ├── i18n/               # Translation dictionaries and deferred content packs (en, es)
+│   ├── layout/             # Root learner shell and Admin layout
+│   ├── pages/              # Primary application routes
+│   ├── services/           # Enrollment, account deletion, and Gemini AI proxy client
+│   └── utils/              # Pure helper utilities (XP grants, levels, sound, certificates)
+├── test/                   # Vitest unit tests, rules tests, and palette/i18n guards
+├── worker/                 # Cloudflare Worker proxy for AI tutor
+├── worker-sentry-linear/   # Cloudflare Worker webhook relay for Sentry telemetry
+├── SECURITY.md             # Security policy and vulnerability reporting
+└── firestore.rules         # Firestore security rules
 ```
 
 </details>
@@ -168,13 +174,13 @@ Learntopia is designed with privacy and security as core requirements for young 
 
 - **Strict Firestore Rules**: All access is denied by default in `firestore.rules`. Signed-in learners can read and write only their own user profile, active course progress, and quiz history documents.
 - **Administrative Separation**: Administrative routes and collections require custom server-set claims (`admin: true`), never client-side email string comparisons.
-- **Anti-Cheat Validation**: Database rules prevent manipulation of XP, streaks, and quiz results. XP can only increase, badge increments are capped to one per write, and quiz scores cannot exceed available questions.
+- **Anti-Cheat Validation**: Database rules enforce one-time ledger-backed XP grants, monotonic XP, server-validated course completion, and bounded quiz scores.
 - **Public Form Hardening**: The public contact form write is constrained to an exact schema with strict length limits, valid email format validation, and server-generated timestamps.
 
 ### Privacy by Design
 - **No Real Names Required**: Profiles only store chosen display names and built-in avatars.
 - **Private Profile Photos**: Google account profile photos are only rendered locally on the learner's own private dashboard and are excluded from the public leaderboard.
-- **Right to Erasure**: Self-serve account deletion securely wipes the user's Firestore profile, progress, quiz submissions, and authentication record in a single transaction.
+- **Right to Erasure**: After recent re-authentication, self-serve account deletion removes the user's private profile, public leaderboard entry, enrolled courses, quiz history, gamification state, per-quiz scores, Firebase Auth account, and local browser cache.
 
 ### Secret Management and Bot Protection
 - **No Client Secrets**: Third-party API keys (such as Google Gemini) are isolated in Cloudflare Worker secrets and never exposed in browser bundles.
