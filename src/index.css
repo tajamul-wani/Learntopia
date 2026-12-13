@@ -16,6 +16,10 @@
 
   /* --- themeable color roles (RGB channels) --- */
   --c-ground: 10 12 18; /* #0A0C12 — deep slate-indigo (approved redesign) */
+  --c-ground-900: 13 16 25;
+  --c-ground-800: 15 18 25;
+  --c-ground-700: 20 24 34;
+  --c-ground-600: 30 36 48;
   --c-surface: 22 26 36; /* #161A24 — solid card (no wash, no sheen) */
   --c-surface-2: 30 36 48; /* #1E2430 — raised (buttons/pills) */
   --c-surface-3: 41 49 63; /* #29313F — highest (active) */
@@ -24,6 +28,7 @@
   --c-ink-low: 110 117 137; /* #6E7589 */
   --c-ink-faint: 78 84 100; /* #4E5464 */
   --c-border: 150 165 205; /* cool hairlines, used at low alpha */
+  --c-line: 255 255 255;
 
   /* --- clay: soft outer drop + light cool top rim + deep inner bottom.
          Solid surfaces only — the molded look comes from THIS, not a gradient. --- */
@@ -34,6 +39,9 @@
     inset 0 -18px 28px -16px var(--clay-deep);
   --shadow-clay-sm: 0 12px 22px -12px rgba(0, 0, 0, 0.7), inset 0 5px 8px -4px var(--clay-rim),
     inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -10px 16px -10px var(--clay-deep);
+  --shadow-clay-btn: 0 10px 20px -10px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.34);
+  --shadow-clay-inset: inset 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(198, 212, 245, 0.05);
 
   /* --- no card sheen (flat solid clay); molded look comes from the clay
          inset rim in --shadow-clay, not a background gradient --- */
@@ -44,28 +52,68 @@
     linear-gradient(170deg, #0a0c12 0%, #0b0e16 60%, #0d1119 100%);
 }
 
-/* Light theme — DORMANT stub. Values are a starting point; the Light-theme
-   phase (under LT-60) wires up the toggle and QAs contrast on every screen. */
+/* Light theme */
 [data-theme="light"] {
   color-scheme: light;
   --c-ground: 231 226 244;
+  --c-ground-900: 225 219 240;
+  --c-ground-800: 219 212 236;
+  --c-ground-700: 212 204 232;
+  --c-ground-600: 202 193 226;
   --c-surface: 244 241 251;
   --c-surface-2: 251 250 254;
   --c-surface-3: 255 255 255;
-  --c-ink-hi: 44 36 71;
-  --c-ink: 90 80 128;
-  --c-ink-low: 123 115 150;
-  --c-ink-faint: 160 152 185;
+  --c-ink-hi: 36 28 62;
+  --c-ink: 68 58 104;
+  --c-ink-low: 104 94 138;
+  --c-ink-faint: 145 137 175;
   --c-border: 120 105 170;
-  --clay-rim: rgba(255, 255, 255, 0.9);
-  --clay-deep: rgba(120, 105, 170, 0.34);
+  --c-line: 68 54 112;
+  --clay-rim: rgba(255, 255, 255, 0.92);
+  --clay-deep: rgba(120, 105, 170, 0.28);
   --shadow-clay: 0 20px 34px -16px var(--clay-deep), inset 0 6px 10px -3px var(--clay-rim),
     inset 0 -16px 24px -12px var(--clay-deep);
   --shadow-clay-sm: 0 12px 20px -12px var(--clay-deep), inset 0 4px 7px -3px var(--clay-rim),
     inset 0 -9px 14px -9px var(--clay-deep);
+  --shadow-clay-btn: 0 10px 20px -10px rgba(88, 70, 160, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -4px 8px rgba(45, 32, 100, 0.24);
+  --shadow-clay-inset: inset 0 2px 5px rgba(100, 88, 150, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
   --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 42%);
   --ground-glow: radial-gradient(1100px 560px at 82% -8%, rgba(139, 99, 227, 0.1), transparent 60%),
     linear-gradient(160deg, #efebfa 0%, #e7e2f4 100%);
+}
+
+/* Light theme contrast adjustments for light-tinted accents & white hairlines */
+[data-theme="light"] .text-violet-300 { color: rgb(91 72 214); }
+[data-theme="light"] .text-violet-400 { color: rgb(109 92 224); }
+[data-theme="light"] .text-sky { color: rgb(14 124 158); }
+[data-theme="light"] .text-gold-300,
+[data-theme="light"] .text-gold-400 { color: rgb(180 83 9); }
+[data-theme="light"] .text-state-success { color: rgb(4 120 87); }
+[data-theme="light"] .text-state-warning { color: rgb(180 83 9); }
+[data-theme="light"] .text-state-danger { color: rgb(190 18 60); }
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/15,
+[data-theme="light"] .border-white\/20,
+[data-theme="light"] .border-white\/\[0\.05\],
+[data-theme="light"] .border-white\/\[0\.06\],
+[data-theme="light"] .border-white\/\[0\.07\],
+[data-theme="light"] .border-white\/\[0\.08\] {
+  border-color: rgb(var(--c-line) / 0.14);
+}
+[data-theme="light"] .divide-white\/\[0\.04\] > :not([hidden]) ~ :not([hidden]),
+[data-theme="light"] .divide-white\/\[0\.05\] > :not([hidden]) ~ :not([hidden]),
+[data-theme="light"] .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]),
+[data-theme="light"] .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(var(--c-line) / 0.1);
+}
+[data-theme="light"] .bg-white\/\[0\.03\],
+[data-theme="light"] .bg-white\/\[0\.04\],
+[data-theme="light"] .bg-white\/\[0\.05\],
+[data-theme="light"] .bg-white\/5,
+[data-theme="light"] .bg-white\/10 {
+  background-color: rgb(var(--c-line) / 0.06);
 }
 
 * {
@@ -126,14 +174,14 @@ body {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #070510;
+  background: rgb(var(--c-ground));
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2040;
+  background: rgb(var(--c-surface-3));
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6d42be;
+  background: #6d5ce0;
 }
 
 /* Selection */
@@ -184,7 +232,7 @@ a.active {
      Pair with rounded-* + overflow-hidden on the element. */
   .clay-inset {
     background: rgb(var(--c-ground));
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(198, 212, 245, 0.05);
+    box-shadow: var(--shadow-clay-inset);
   }
 
   /* --- Navbar underline links --- */
@@ -214,7 +262,7 @@ a.active {
     @apply ml-0.5 text-left text-sm font-semibold text-ink;
   }
   .inputbox {
-    @apply w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-[0.95rem] text-ink-hi outline-none transition-all duration-200 placeholder:text-ink-low focus:border-violet-500 focus:bg-white/[0.05] focus:ring-2 focus:ring-violet-500/25;
+    @apply w-full rounded-xl border border-line/15 bg-line/[0.04] px-4 py-3 text-[0.95rem] text-ink-hi outline-none transition-all duration-200 placeholder:text-ink-low focus:border-violet-500 focus:bg-line/[0.07] focus:ring-2 focus:ring-violet-500/25;
   }
 }
 

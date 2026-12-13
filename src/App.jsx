@@ -10,6 +10,7 @@ import AdminLayout from "./layout/AdminLayout";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { GamificationProvider } from "./context/GamificationContext";
 import { SoundProvider } from "./context/SoundContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 import { NavChromeProvider } from "./context/NavChromeContext";
 import { ToastProvider, toast } from "./context/ToastContext";
@@ -104,22 +105,24 @@ const AppRoot = () => {
 
 const App = () => {
   return (
-    <ToastProvider>
-      <AuthProvider>
-        <GamificationProvider>
-          <SoundProvider>
-            <LanguageProvider>
-              <NavChromeProvider>
-                <AppRoot />
-                <CelebrationOverlay />
-                <ToastStack />
-                <NotificationModal />
-              </NavChromeProvider>
-            </LanguageProvider>
-          </SoundProvider>
-        </GamificationProvider>
-      </AuthProvider>
-    </ToastProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <GamificationProvider>
+            <SoundProvider>
+              <LanguageProvider>
+                <NavChromeProvider>
+                  <AppRoot />
+                  <CelebrationOverlay />
+                  <ToastStack />
+                  <NotificationModal />
+                </NavChromeProvider>
+              </LanguageProvider>
+            </SoundProvider>
+          </GamificationProvider>
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 };
 
