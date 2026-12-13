@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import Icon from "./ui/Icon";
 import Avatar from "./Avatar";
 import { useLanguage } from "../context/LanguageContext";
+import { useTheme } from "../context/ThemeContext";
+import { useSound } from "../context/SoundContext";
 
 /**
  * The learner's account menu, in the desktop navbar (LT-115).
@@ -22,6 +24,8 @@ import { useLanguage } from "../context/LanguageContext";
 const AccountMenu = ({ displayName, avatarId, photoURL, onSignOut }) => {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const { isLight, toggleTheme } = useTheme();
+  const { playClick } = useSound();
   const menuId = useId();
   const [open, setOpen] = useState(false);
 
@@ -153,18 +157,36 @@ const AccountMenu = ({ displayName, avatarId, photoURL, onSignOut }) => {
             onClick={goToLearning}
             className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm font-semibold text-ink-hi transition-colors hover:bg-surface-2 focus:bg-surface-2 focus:outline-none"
           >
-            <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-violet-500/15 text-violet-300">
+            <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-violet-500/15 text-violet-400">
               <Icon name="user" size={16} />
             </span>
             {t("nav.dashboard")}
           </button>
 
-          <div className="mx-2.5 my-1 h-px bg-white/[0.08]" />
-
           <button
             type="button"
             role="menuitem"
             ref={(el) => (itemsRef.current[1] = el)}
+            onClick={() => {
+              playClick();
+              toggleTheme();
+              setOpen(false);
+            }}
+            data-testid="account-menu-theme-toggle"
+            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm font-semibold text-ink-hi transition-colors hover:bg-surface-2 focus:bg-surface-2 focus:outline-none"
+          >
+            <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-violet-500/15 text-violet-400">
+              <Icon name={isLight ? "moon" : "sun"} size={16} />
+            </span>
+            {isLight ? t("profile.switchToDark") : t("profile.switchToLight")}
+          </button>
+
+          <div className="mx-2.5 my-1 h-px bg-line/[0.12]" />
+
+          <button
+            type="button"
+            role="menuitem"
+            ref={(el) => (itemsRef.current[2] = el)}
             onClick={signOut}
             className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm font-semibold text-state-danger transition-colors hover:bg-state-danger/10 focus:bg-state-danger/10 focus:outline-none"
           >

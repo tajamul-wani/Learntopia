@@ -9,6 +9,7 @@ import LanguageSelector from "./LanguageSelector";
 import { useAuth } from "../context/AuthContext";
 import { useGamification } from "../context/GamificationContext";
 import { useSound } from "../context/SoundContext";
+import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
 import useMediaQuery from "../hooks/useMediaQuery";
 import useHideOnScroll from "../hooks/useHideOnScroll";
@@ -19,7 +20,8 @@ const Navbar = () => {
   const navigate = useNavigate();
   const { currentUser, logOut } = useAuth();
   const { profile, photoURL, usePhoto, levelInfo } = useGamification();
-  const { isMuted, toggleMute } = useSound();
+  const { isMuted, toggleMute, playClick } = useSound();
+  const { isLight, toggleTheme } = useTheme();
   const { t } = useLanguage();
 
   // The desktop header holds the nav, so it stays put. On a phone the bottom bar
@@ -120,6 +122,22 @@ const Navbar = () => {
               <Icon name={isMuted ? "volume-x" : "volume-2"} size={14} />
               <span className="text-[11px] font-bold uppercase tracking-wider">{isMuted ? t("common.off") : t("common.sfx")}</span>
             </button>
+
+            {/* Theme Toggle Button */}
+            <button
+              type="button"
+              onClick={() => {
+                playClick();
+                toggleTheme();
+              }}
+              data-testid="theme-toggle"
+              aria-pressed={isLight}
+              aria-label={isLight ? t("profile.switchToDark") : t("profile.switchToLight")}
+              title={isLight ? t("profile.switchToDark") : t("profile.switchToLight")}
+              className="grid h-[34px] w-[34px] place-items-center rounded-full border border-line/15 bg-surface-3/60 text-ink-hi transition-colors hover:border-violet-400/50 hover:text-violet-500"
+            >
+              <Icon name={isLight ? "moon" : "sun"} size={15} />
+            </button>
           </div>
           )}
 
@@ -157,6 +175,23 @@ const Navbar = () => {
         <div className="flex items-center gap-2 lg:hidden">
           <StatusHud variant="compact" />
           {!currentUser && <LanguageSelector />}
+
+          {!currentUser && (
+          <button
+            type="button"
+            onClick={() => {
+              playClick();
+              toggleTheme();
+            }}
+            data-testid="theme-toggle-mobile"
+            aria-pressed={isLight}
+            aria-label={isLight ? t("profile.switchToDark") : t("profile.switchToLight")}
+            title={isLight ? t("profile.switchToDark") : t("profile.switchToLight")}
+            className="grid h-9 w-9 place-items-center rounded-full border border-line/15 bg-surface-2 text-ink-hi shadow-clay-sm transition-colors hover:border-violet-400/50"
+          >
+            <Icon name={isLight ? "moon" : "sun"} size={17} />
+          </button>
+          )}
 
           {!currentUser && (
           <button

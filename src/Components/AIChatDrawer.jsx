@@ -136,7 +136,7 @@ const AIChatDrawer = ({ isOpen, onClose, course, currentModule }) => {
             return boldParts.map((bp, k) => {
               if (bp.startsWith("**") && bp.endsWith("**")) {
                 return (
-                  <strong key={`${j}-${k}`} className="font-extrabold text-white">
+                  <strong key={`${j}-${k}`} className="font-extrabold text-ink-hi">
                     {bp.slice(2, -2)}
                   </strong>
                 );
@@ -184,7 +184,7 @@ const AIChatDrawer = ({ isOpen, onClose, course, currentModule }) => {
               <div className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-ground-900 bg-state-success shadow-sm" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-base font-extrabold text-white truncate leading-snug">{tutor.name}</h3>
+              <h3 className="text-base font-extrabold text-ink-hi truncate leading-snug">{tutor.name}</h3>
               <div className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-state-success animate-ping" />
                 <span className="text-xs font-semibold text-violet-300 truncate">{tutor.role}</span>
@@ -195,14 +195,14 @@ const AIChatDrawer = ({ isOpen, onClose, course, currentModule }) => {
           <div className="flex items-center gap-1 flex-none ml-2">
             <button
               onClick={clearChat}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-surface-2 shadow-clay-sm text-ink-low transition-all hover:bg-surface-3 hover:text-white hover:scale-105 active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-surface-2 shadow-clay-sm text-ink-low transition-all hover:bg-surface-3 hover:text-ink-hi hover:scale-105 active:scale-95"
               title={t("aiTutor.clearChat")}
             >
               <Icon name="refresh-cw" size={15} />
             </button>
             <button
               onClick={onClose}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-surface-2 shadow-clay-sm text-ink-low transition-all hover:bg-surface-3 hover:text-white hover:scale-105 active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-surface-2 shadow-clay-sm text-ink-low transition-all hover:bg-surface-3 hover:text-ink-hi hover:scale-105 active:scale-95"
               title={t("common.close")}
             >
               <Icon name="x" size={18} />
@@ -298,7 +298,7 @@ const AIChatDrawer = ({ isOpen, onClose, course, currentModule }) => {
               placeholder={t("aiTutor.typeMessage")}
               disabled={isLoading}
               rows={1}
-              className="w-full bg-transparent px-2 text-sm font-medium text-white placeholder-ink-low/50 outline-none resize-none leading-relaxed min-h-[36px] max-h-[90px] disabled:opacity-50"
+              className="w-full bg-transparent px-2 text-sm font-medium text-ink-hi placeholder-ink-low/50 outline-none resize-none leading-relaxed min-h-[36px] max-h-[90px] disabled:opacity-50"
             />
 
             <button

@@ -430,7 +430,7 @@ const ExerciseEngine = ({ exercises = [], onAllCorrect, onFirstAttempt, isComple
               if (isCorrectMatch) s = "border-state-success bg-state-success/15 text-state-success";
               else if (isWrongMatch) s = "border-state-danger bg-state-danger/15 text-state-danger";
               else if (isMatched && accent) s = accent.tile;
-              else if (isActive) s = "border-sky bg-sky/20 text-white shadow-[0_0_12px_rgba(78,197,232,0.3)]";
+              else if (isActive) s = "border-sky bg-sky/20 text-ink-hi shadow-[0_0_12px_rgba(78,197,232,0.3)]";
 
               return (
                 <button
