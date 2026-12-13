@@ -159,7 +159,7 @@ const AccountMenu = ({ displayName, avatarId, photoURL, onSignOut }) => {
             {t("nav.dashboard")}
           </button>
 
-          <div className="mx-2.5 my-1 h-px bg-white/[0.08]" />
+          <div className="mx-2.5 my-1 h-px bg-line/[0.12]" />
 
           <button
             type="button"

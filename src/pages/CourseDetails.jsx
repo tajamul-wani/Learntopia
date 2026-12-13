@@ -827,7 +827,7 @@ const CourseDetails = () => {
         <p className="mb-4 text-ink-hi">{t("modals.leaveBody")}</p>
         <div className="rounded-xl border border-white/10 bg-surface-2 p-4 text-sm shadow-clay-sm">
           <ul className="list-disc pl-5 space-y-1 text-ink-low">
-            <li>{t("modals.leaveResetPre")}<strong className="text-white">{t("modals.leaveResetBold")}</strong>{t("modals.leaveResetPost")}</li>
+            <li>{t("modals.leaveResetPre")}<strong className="text-ink-hi">{t("modals.leaveResetBold")}</strong>{t("modals.leaveResetPost")}</li>
             <li>{t("modals.leaveSavedPre")}<strong className="text-state-success">{t("modals.leaveSavedBold")}</strong>{t("modals.leaveSavedPost")}</li>
           </ul>
         </div>

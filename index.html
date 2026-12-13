@@ -7,11 +7,22 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0A0C12" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("learntopia_theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#E7E2F4");
+        }
+      } catch (e) {}
+    </script>
 
-    <!-- Instant paint: dark ground + splash styles apply before any JS loads,
-         so the very first frame is branded instead of a blank white screen. -->
+    <!-- Instant paint: ground + splash styles apply before any JS loads,
+         so the very first frame matches the active theme. -->
     <style>
       html, body { margin: 0; background: #0A0C12; }
+      html[data-theme="light"], html[data-theme="light"] body { background: #E7E2F4; }
+      html[data-theme="light"] .app-splash { background: #E7E2F4; }
       /* Cold-boot loader (shared by the inline splash + React AppLoader via .app-splash). */
       .app-splash {
         position: fixed; inset: 0; z-index: 9999;

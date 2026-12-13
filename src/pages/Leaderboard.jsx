@@ -303,7 +303,7 @@ const Leaderboard = () => {
   };
 
   return (
-    <div className="container-page flex min-h-[85vh] flex-col items-center py-8 md:py-16 text-white">
+    <div className="container-page flex min-h-[85vh] flex-col items-center py-8 md:py-16 text-ink-hi">
 
       {/* ── Header ── */}
       <div className="w-full max-w-6xl mb-8 animate-fade-in">
@@ -327,7 +327,7 @@ const Leaderboard = () => {
               <select
                 value={activeTab}
                 onChange={(e) => { setActiveTab(e.target.value); setSearchQuery(""); }}
-                className="w-full appearance-none rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 pr-10 text-sm font-semibold text-white focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
+                className="w-full appearance-none rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 pr-10 text-sm font-semibold text-ink-hi focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
               >
                 {TABS.map((tab) => (
                   <option key={tab.id} value={tab.id} className="bg-ground-900 text-ink-hi">
@@ -350,7 +350,7 @@ const Leaderboard = () => {
                 className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200 border ${
                   activeTab === tab.id
                     ? "bg-violet-600 border-violet-500 text-white shadow-glow"
-                    : "bg-surface-2 shadow-clay-sm border-white/10 text-ink-low hover:text-white hover:border-white/15"
+                    : "bg-surface-2 shadow-clay-sm border-white/10 text-ink-low hover:text-ink-hi hover:border-white/15"
                 }`}
               >
                 {tab.label}
@@ -368,12 +368,12 @@ const Leaderboard = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("leaderboard.searchPlaceholder")}
-              className="w-full rounded-lg border border-white/10 bg-white/[0.03] pl-10 pr-8 py-2.5 text-sm text-white placeholder-ink-faint focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
+              className="w-full rounded-lg border border-white/10 bg-white/[0.03] pl-10 pr-8 py-2.5 text-sm text-ink-hi placeholder-ink-faint focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-faint hover:text-white transition-colors"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-faint hover:text-ink-hi transition-colors"
               >
                 <Icon name="x" size={14} />
               </button>
@@ -397,12 +397,12 @@ const Leaderboard = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t("leaderboard.searchPlaceholder")}
-                className="w-full rounded-lg border border-white/10 bg-white/[0.03] pl-9 pr-8 py-2 text-xs text-white placeholder-ink-faint focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
+                className="w-full rounded-lg border border-white/10 bg-white/[0.03] pl-9 pr-8 py-2 text-xs text-ink-hi placeholder-ink-faint focus:border-violet-500/60 focus:ring-1 focus:ring-violet-500/40 focus:outline-none transition-all"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-ink-faint hover:text-white transition-colors"
+                  className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-ink-faint hover:text-ink-hi transition-colors"
                 >
                   <Icon name="x" size={13} />
                 </button>
@@ -449,7 +449,7 @@ const Leaderboard = () => {
               <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-xl border border-violet-500/30 bg-violet-500/15 text-violet-400 shadow-clay-sm">
                 <Icon name="award" size={26} />
               </div>
-              <h3 className="text-base font-bold text-white">{t("leaderboard.noRankings")}</h3>
+              <h3 className="text-base font-bold text-ink-hi">{t("leaderboard.noRankings")}</h3>
               <p className="mt-2 text-sm text-ink-low">
                 {searchQuery
                   ? `No results for "${searchQuery}".`
@@ -503,7 +503,7 @@ const Leaderboard = () => {
                   {/* Name + Quiz */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className={`text-sm font-semibold truncate ${rank <= 3 ? "text-white" : "text-ink"}`}>
+                      <span className={`text-sm font-semibold truncate ${rank <= 3 ? "text-ink-hi" : "text-ink"}`}>
                         {item.userName}
                       </span>
                       {isYou && (
@@ -601,7 +601,7 @@ const Leaderboard = () => {
                             }`}
                           />
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <span className={`text-[15px] font-semibold truncate ${rank <= 3 ? "text-white" : "text-ink"}`}>
+                            <span className={`text-[15px] font-semibold truncate ${rank <= 3 ? "text-ink-hi" : "text-ink"}`}>
                               {item.userName}
                             </span>
                             {isYou && (

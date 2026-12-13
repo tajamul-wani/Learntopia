@@ -6,6 +6,7 @@ import StreakCalendar from "./StreakCalendar";
 import BadgesPanel from "./BadgesPanel";
 import { useLanguage } from "../../context/LanguageContext";
 import { useSound } from "../../context/SoundContext";
+import { useTheme } from "../../context/ThemeContext";
 
 /**
  * The first thing you see on your own profile: what you have earned, your
@@ -20,7 +21,8 @@ import { useSound } from "../../context/SoundContext";
  */
 const AccountPanel = ({ streak, activeDays, achievements, lottieFor, lottieClassFor, onBrowse, onSignOut, onDelete }) => {
   const { t } = useLanguage();
-  const { isMuted, toggleMute } = useSound();
+  const { isMuted, toggleMute, playClick } = useSound();
+  const { isLight, toggleTheme } = useTheme();
 
   return (
     <div className="flex flex-col gap-4 sm:gap-6">
@@ -62,6 +64,24 @@ const AccountPanel = ({ streak, activeDays, achievements, lottieFor, lottieClass
             >
               <Icon name={isMuted ? "volume-x" : "volume-2"} size={15} />
               {isMuted ? t("profile.soundOff") : t("profile.soundOn")}
+            </button>
+          </div>
+
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-sm text-ink-hi">{t("profile.theme")}</span>
+            <button
+              type="button"
+              onClick={() => {
+                playClick();
+                toggleTheme();
+              }}
+              data-testid="account-theme-toggle"
+              aria-pressed={isLight}
+              aria-label={isLight ? t("profile.switchToDark") : t("profile.switchToLight")}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/12 px-3.5 text-xs font-bold text-ink-hi transition-colors hover:border-violet-500/50"
+            >
+              <Icon name={isLight ? "sun" : "moon"} size={15} className="text-violet-500" />
+              {isLight ? t("profile.themeLight") : t("profile.themeDark")}
             </button>
           </div>
         </Card>

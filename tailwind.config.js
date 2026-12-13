@@ -10,13 +10,13 @@ export default {
         "button-bg-color": "#7B6AEF",
         "highlighted-btn-bg": "#4EC5E8",
 
-        // --- Refined system: deep slate-indigo ground, indigo-violet accents ---
+        // --- Refined system: themeable via CSS vars (see index.css :root / [data-theme]) ---
         ground: {
-          DEFAULT: "#0A0C12",
-          900: "#0D1019",
-          800: "#0F1219",
-          700: "#141822",
-          600: "#1E2430",
+          DEFAULT: "rgb(var(--c-ground) / <alpha-value>)",
+          900: "rgb(var(--c-ground-900) / <alpha-value>)",
+          800: "rgb(var(--c-ground-800) / <alpha-value>)",
+          700: "rgb(var(--c-ground-700) / <alpha-value>)",
+          600: "rgb(var(--c-ground-600) / <alpha-value>)",
         },
         violet: {
           300: "#C4BCF9",
@@ -36,6 +36,8 @@ export default {
           500: "#F59E0B",
           600: "#D97706",
         },
+        // Hairline / subtle wash token (white in dark mode, deep indigo in light mode)
+        line: "rgb(var(--c-line) / <alpha-value>)",
         sky: "#4EC5E8",
         // Themeable via CSS vars (see index.css :root / [data-theme]). Channel
         // syntax keeps Tailwind's alpha modifiers (e.g. text-ink/70) working.
@@ -79,8 +81,7 @@ export default {
         clay: "var(--shadow-clay)",
         "clay-sm": "var(--shadow-clay-sm)",
         // Molded button: soft drop + bright inner top highlight + inner bottom shade.
-        "clay-btn":
-          "0 10px 20px -10px rgba(0,0,0,0.7), inset 0 2px 0 rgba(255,255,255,0.24), inset 0 -4px 8px rgba(0,0,0,0.34)",
+        "clay-btn": "var(--shadow-clay-btn)",
       },
       screens: {
         mediumPhone: "420px",

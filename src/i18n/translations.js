@@ -139,6 +139,11 @@ export const translations = {
       soundEffects: "Sound effects",
       soundOn: "On",
       soundOff: "Off",
+      theme: "Theme",
+      themeDark: "Dark",
+      themeLight: "Light",
+      switchToLight: "Switch to light mode",
+      switchToDark: "Switch to dark mode",
       leaving: "Leaving",
       leavingDesc: "Signing out keeps everything, and you can come straight back. Deleting erases your progress, badges and scores, and cannot be undone.",
       signOut: "Sign out"
@@ -1248,6 +1253,11 @@ export const translations = {
       soundEffects: "Efectos de sonido",
       soundOn: "Activado",
       soundOff: "Desactivado",
+      theme: "Tema",
+      themeDark: "Oscuro",
+      themeLight: "Claro",
+      switchToLight: "Cambiar a modo claro",
+      switchToDark: "Cambiar a modo oscuro",
       leaving: "Salir",
       leavingDesc: "Cerrar sesión lo conserva todo y puedes volver cuando quieras. Eliminar borra tu progreso, insignias y puntuaciones, y no se puede deshacer.",
       signOut: "Cerrar sesión"

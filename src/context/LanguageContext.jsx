@@ -180,7 +180,7 @@ export const LanguageProvider = ({ children }) => {
               <div className="h-10 w-10 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
               <span className="absolute text-base">{targetLangObj?.flag || activeLangObj.flag}</span>
             </div>
-            <div className="text-sm font-bold text-white">
+            <div className="text-sm font-bold text-ink-hi">
               Updating Language...
             </div>
           </div>
