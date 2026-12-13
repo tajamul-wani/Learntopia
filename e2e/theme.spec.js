@@ -50,7 +50,7 @@ test.describe("Light and dark theme (LT-69)", () => {
     }
   });
 
-  test("signed-in learner can toggle theme from AccountMenu and Dashboard Account tab", async ({
+  test("signed-in learner can toggle theme from Dashboard Account tab and persist across reload", async ({
     page,
   }, testInfo) => {
     const learner = await createLearner(testInfo);
@@ -58,17 +58,27 @@ test.describe("Light and dark theme (LT-69)", () => {
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/dashboard", { waitUntil: "domcontentloaded" });
+    await expect(page.getByLabel("Loading page")).toBeHidden({ timeout: 20000 });
+    await expect(page.getByTestId("profile-tabs")).toBeVisible({ timeout: 20000 });
+    await page.getByTestId("profile-tabs").getByRole("tab", { name: "Account" }).click();
 
-    // Toggle from AccountPanel (default tab is Account)
     const accountToggle = page.getByTestId("account-theme-toggle");
     await expect(accountToggle).toBeVisible();
     await accountToggle.click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
-    // Toggle back from AccountMenu dropdown
-    await page.getByTestId("account-menu-button").click();
-    await page.getByTestId("account-menu-theme-toggle").click();
-    const afterMenuToggle = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
-    expect(afterMenuToggle).toBeNull();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.getByLabel("Loading page")).toBeHidden({ timeout: 20000 });
+    await expect(page.getByTestId("profile-tabs")).toBeVisible({ timeout: 20000 });
+    await page.getByTestId("profile-tabs").getByRole("tab", { name: "Account" }).click();
+    await expect(page.getByTestId("account-theme-toggle")).toHaveAttribute("aria-pressed", "true", {
+      timeout: 20000,
+    });
+
+    // Toggle back to dark
+    await page.getByTestId("account-theme-toggle").click();
+    const afterToggle = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    expect(afterToggle).toBeNull();
   });
 });
